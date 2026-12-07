@@ -1,0 +1,11 @@
+﻿규칙,테이블,조치,근거,영향 행 수
+R1,panel,homicides_total_est 컬럼 제거,데이터셋 문서상 homicide_rate × 인구로 만든 파생값. 원자료 건수는 homicides,3120
+R2,panel,seized_arms_illicit_origin_pct 컬럼 제거,97% 결측,3120
+R3,panel,파나마 2006–2011 총기 지표 결측 처리,총기 살인율 > 전체 살인율 (불가능한 값),6
+R4,panel,브라질 2020 총기 지표 결측 처리,"보고 방식 변경으로 인한 단절 (2020→2021 총기 살인율 2.3배, 전체 살인율은 감소)",1
+R5,panel,IPV 여성 피해율 결측 처리,부분집합(IPV)이 전체 여성 살인율보다 큼,4
+R6,country,사회경제 변수를 2013–2022 가용 연도 평균으로 재계산,profile의 2017년 단일 값은 41–69% 결측. 기간 평균이 커버리지가 높고 살인율 기간과 일치,165
+R7,country,"분석 표본 플래그(in_main_sample), 소국(is_small_state), 미국(is_usa) 표시",총기 살인율 평균과 보유율이 모두 있는 국가 = 메인 표본. 소국·미국은 견고성 점검용,96
+R8,trend_homicide_rate,2000–2022 매년 homicide_rate 값이 있는 국가만 남긴 균형 패널,불균형 패널의 연도별 평균은 보고 국가 구성 변화로 왜곡됨,51
+R9,trend_firearm_homicide_rate,2010–2022 매년 firearm_homicide_rate 값이 있는 국가만 남긴 균형 패널,불균형 패널의 연도별 평균은 보고 국가 구성 변화로 왜곡됨,26
+R10,long_run,series_type 추가 (annual / historical_estimate),1950년 전후 이전 값은 수십 년 간격의 역사적 추정치(기간 중앙 연도)로 연간 통계와 성격이 다름,136

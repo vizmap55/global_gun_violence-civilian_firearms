@@ -1,30 +1,30 @@
-﻿파일,컬럼,설명,단위,추정 출처,타입,결측률(%),고유값 수,최소,중앙값,최대
-civilian_firearms,location,국가·지역명 (하위 지역 포함),-,Small Arms Survey,문자,0.0,230,,,
+﻿파일,컬럼,설명,단위,출처,타입,결측률(%),고유값 수,최소,중앙값,최대
+civilian_firearms,location,국가·지역명 (하위 지역 포함),-,Small Arms Survey (via Wikipedia),문자,0.0,230,,,
 civilian_firearms,iso3,ISO 3166-1 alpha-3 국가 코드 (일부 비표준 코드 포함),-,-,문자,0.0,230,,,
-civilian_firearms,firearms_per_100_people,인구 100명당 민간 보유 총기 수 (2017),정/100명,Small Arms Survey,숫자,0.0,123,0.0,5.9,120.5
-civilian_firearms,civilian_firearms,"민간 보유 총기 총량 (2017, 추정)",정,Small Arms Survey,숫자,0.0,184,0.0,240000.0,393347000.0
-civilian_firearms,registered_firearms,등록된 민간 총기 수 (2017),정,Small Arms Survey,숫자,40.9,133,48.0,142149.0,9700000.0
-civilian_firearms,unregistered_firearms,"미등록 민간 총기 수 (2017, 추정)",정,Small Arms Survey,숫자,40.9,134,50.0,253302.0,392273257.0
+civilian_firearms,firearms_per_100_people,인구 100명당 민간 보유 총기 수 (2017),정/100명,Small Arms Survey (via Wikipedia),숫자,0.0,123,0.0,5.9,120.5
+civilian_firearms,civilian_firearms,"민간 보유 총기 총량 (2017, 추정)",정,Small Arms Survey (via Wikipedia),숫자,0.0,184,0.0,240000.0,393347000.0
+civilian_firearms,registered_firearms,등록된 민간 총기 수 (2017),정,Small Arms Survey (via Wikipedia),숫자,40.9,133,48.0,142149.0,9700000.0
+civilian_firearms,unregistered_firearms,"미등록 민간 총기 수 (2017, 추정)",정,Small Arms Survey (via Wikipedia),숫자,40.9,134,50.0,253302.0,392273257.0
 civilian_firearms,population_2017,2017년 인구,명,UN / World Bank,숫자,0.0,222,1000.0,5522000.0,1388233000.0
-civilian_firearms,sas_region,Small Arms Survey 대륙 분류,-,Small Arms Survey,문자,0.0,5,,,
-civilian_firearms,sas_subregion,Small Arms Survey 하위 지역 분류,-,Small Arms Survey,문자,0.0,23,,,
-civilian_firearms,computation_method,총기 보유량 추정 방법,-,Small Arms Survey,문자,0.0,3,,,
+civilian_firearms,sas_region,Small Arms Survey 대륙 분류,-,Small Arms Survey (via Wikipedia),문자,0.0,5,,,
+civilian_firearms,sas_subregion,Small Arms Survey 하위 지역 분류,-,Small Arms Survey (via Wikipedia),문자,0.0,23,,,
+civilian_firearms,computation_method,총기 보유량 추정 방법,-,Small Arms Survey (via Wikipedia),문자,0.0,3,,,
 profile,iso3,ISO 3166-1 alpha-3 국가 코드 (일부 비표준 코드 포함),-,-,문자,0.0,217,,,
 profile,country,국가명,-,-,문자,0.0,217,,,
 profile,region,World Bank 지역 분류,-,World Bank,문자,0.0,7,,,
 profile,income_group,World Bank 소득 그룹,-,World Bank,문자,0.0,4,,,
-profile,latitude,위도 (수도 기준 추정),도,-,숫자,2.8,211,-41.2865,17.3,64.1836
-profile,longitude,경도 (수도 기준 추정),도,-,숫자,2.8,211,-175.216,19.2595,179.089567
-profile,firearms_per_100_people,인구 100명당 민간 보유 총기 수 (2017),정/100명,Small Arms Survey,숫자,0.5,118,0.0,5.35,120.5
-profile,civilian_firearms,"민간 보유 총기 총량 (2017, 추정)",정,Small Arms Survey,숫자,0.5,178,0.0,275000.0,393347000.0
-profile,registered_firearms,등록된 민간 총기 수 (2017),정,Small Arms Survey,숫자,40.1,127,48.0,148293.5,9700000.0
-profile,latest_homicide_rate,가장 최근 연도의 살인율,건/10만 명,UNODC,숫자,13.8,178,0.0,2.543,76.34
+profile,latitude,수도의 위도,도,-,숫자,2.8,211,-41.2865,17.3,64.1836
+profile,longitude,수도의 경도,도,-,숫자,2.8,211,-175.216,19.2595,179.089567
+profile,firearms_per_100_people,인구 100명당 민간 보유 총기 수 (2017),정/100명,Small Arms Survey (via Wikipedia),숫자,0.5,118,0.0,5.35,120.5
+profile,civilian_firearms,"민간 보유 총기 총량 (2017, 추정)",정,Small Arms Survey (via Wikipedia),숫자,0.5,178,0.0,275000.0,393347000.0
+profile,registered_firearms,등록된 민간 총기 수 (2017),정,Small Arms Survey (via Wikipedia),숫자,40.1,127,48.0,148293.5,9700000.0
+profile,latest_homicide_rate,가장 최근 연도의 살인율,건/10만 명,UNODC (via OWID),숫자,13.8,178,0.0,2.543,76.34
 profile,latest_homicide_rate_year,latest_homicide_rate의 기준 연도,년,-,숫자,13.8,19,2006.0,2022.0,2024.0
-profile,latest_firearm_homicide_rate,가장 최근 연도의 총기 살인율,건/10만 명,UNODC,숫자,54.4,84,0.0,0.297,57.744
+profile,latest_firearm_homicide_rate,가장 최근 연도의 총기 살인율,건/10만 명,UNODC (via OWID),숫자,54.4,84,0.0,0.297,57.744
 profile,latest_firearm_homicide_rate_year,latest_firearm_homicide_rate의 기준 연도,년,-,숫자,54.4,12,2011.0,2023.0,2023.0
-profile,avg_2013_2022_homicide_rate,2013–2022 평균 살인율,건/10만 명,UNODC,숫자,24.9,163,0.0,2.716,50.013
-profile,avg_2013_2022_firearm_homicide_rate,2013–2022 평균 총기 살인율,건/10만 명,UNODC,숫자,55.8,90,0.0,0.378,38.364
-profile,avg_2013_2022_firearm_share_of_homicides_pct,2013–2022 평균 총기 살인 비중,%,UNODC,숫자,57.6,90,0.0,26.761499999999998,89.89
+profile,avg_2013_2022_homicide_rate,2013–2022 평균 살인율,건/10만 명,UNODC (via OWID),숫자,24.9,163,0.0,2.716,50.013
+profile,avg_2013_2022_firearm_homicide_rate,2013–2022 평균 총기 살인율,건/10만 명,UNODC (via OWID),숫자,55.8,90,0.0,0.378,38.364
+profile,avg_2013_2022_firearm_share_of_homicides_pct,2013–2022 평균 총기 살인 비중,%,UNODC (via OWID),숫자,57.6,90,0.0,26.761499999999998,89.89
 profile,population_2017,2017년 인구,명,UN / World Bank,숫자,41.0,128,17812.0,6912163.0,1396215000.0
 profile,gdp_per_capita_usd_2017,"1인당 GDP (2017, 현재 USD)",USD,World Bank,숫자,41.0,128,525.47,10369.71,170547.09
 profile,gini_index_2017,지니계수 (2017),0–100,World Bank,숫자,69.1,63,23.2,34.4,53.3
@@ -34,27 +34,27 @@ panel,country,국가명,-,-,문자,0.0,187,,,
 panel,region,World Bank 지역 분류,-,World Bank,문자,0.0,7,,,
 panel,income_group,World Bank 소득 그룹,-,World Bank,문자,0.0,4,,,
 panel,year,연도,년,-,숫자,0.0,25,2000.0,2011.0,2024.0
-panel,homicide_rate,고의적 살인율,건/10만 명,UNODC,숫자,0.5,2621,0.0,2.933,107.638
-panel,homicides,고의적 살인 건수 (보고값),건,UNODC,숫자,0.5,1310,0.0,187.0,63788.0
-panel,homicides_total_est,고의적 살인 건수 (추정 총계),건,UNODC,숫자,0.5,1307,0.0,183.5,63788.0
-panel,firearm_homicide_rate,총기에 의한 살인율,건/10만 명,UNODC,숫자,66.2,797,0.0,0.492,89.526
-panel,firearm_homicides,총기에 의한 살인 건수,건,UNODC,숫자,66.2,374,0.0,28.0,25867.0
-panel,firearm_share_of_homicides_pct,전체 살인 중 총기 살인 비중,%,UNODC,숫자,67.3,800,0.0,29.475,100.0
-panel,female_homicide_rate,여성 피해자 살인율,건/10만 명(여성),UNODC,숫자,29.1,1655,0.0,1.245,19.701
-panel,male_homicide_rate,남성 피해자 살인율,건/10만 명(남성),UNODC,숫자,29.2,1975,0.0,3.7275,206.462
-panel,ipv_female_victim_rate,친밀한 파트너 폭력(IPV) 여성 피해 살인율,건/10만 명,UNODC,숫자,75.2,508,0.0,0.302,8.247
-panel,ipv_male_victim_rate,친밀한 파트너 폭력(IPV) 남성 피해 살인율,건/10만 명,UNODC,숫자,76.0,321,0.0,0.067,5.573
-panel,seized_arms_illicit_origin_pct,압수 무기 중 불법 출처 비율,%,UNODC,숫자,97.0,72,0.0,28.895000000000003,100.0
+panel,homicide_rate,고의적 살인율,건/10만 명,UNODC (via OWID),숫자,0.5,2621,0.0,2.933,107.638
+panel,homicides,고의적 살인 피해자 수 (UNODC 원자료),건,UNODC (via OWID),숫자,0.5,1310,0.0,187.0,63788.0
+panel,homicides_total_est,파생: homicide_rate × 인구 / 10만,건,파생,숫자,0.5,1307,0.0,183.5,63788.0
+panel,firearm_homicide_rate,총기에 의한 살인율,건/10만 명,UNODC (via OWID),숫자,66.2,797,0.0,0.492,89.526
+panel,firearm_homicides,총기에 의한 살인 건수,건,UNODC (via OWID),숫자,66.2,374,0.0,28.0,25867.0
+panel,firearm_share_of_homicides_pct,파생: 총기 살인율 / 전체 살인율 × 100 (100 초과 시 공란),%,파생,숫자,67.3,800,0.0,29.475,100.0
+panel,female_homicide_rate,여성 피해자 살인율,건/10만 명(여성),UNODC (via OWID),숫자,29.1,1655,0.0,1.245,19.701
+panel,male_homicide_rate,남성 피해자 살인율,건/10만 명(남성),UNODC (via OWID),숫자,29.2,1975,0.0,3.7275,206.462
+panel,ipv_female_victim_rate,친밀한 파트너 폭력(IPV) 여성 피해 살인율,건/10만 명,UNODC (via OWID),숫자,75.2,508,0.0,0.302,8.247
+panel,ipv_male_victim_rate,친밀한 파트너 폭력(IPV) 남성 피해 살인율,건/10만 명,UNODC (via OWID),숫자,76.0,321,0.0,0.067,5.573
+panel,seized_arms_illicit_origin_pct,압수 무기 중 불법 출처 비율,%,UNODC (via OWID),숫자,97.0,72,0.0,28.895000000000003,100.0
 panel,population,해당 연도 인구,명,World Bank,숫자,0.0,3118,9623.0,6192238.0,1425423212.0
 panel,gdp_per_capita_usd,1인당 GDP (현재 USD),USD,World Bank,숫자,0.8,3093,136.93,8548.45,204263.89
 panel,gini_index,"지니계수 (0=완전 평등, 100=완전 불평등)",0–100,World Bank,숫자,54.6,321,23.2,34.4,65.0
 panel,unemployment_pct,실업률,%,World Bank / ILO,숫자,9.9,1398,0.1,6.61,37.16
 panel,urban_population_pct,도시 인구 비율,%,World Bank,숫자,0.0,2389,12.22,65.9,100.0
-panel,male_15_64_share_pct,전체 인구 중 15–64세 남성 비율,%,World Bank,숫자,0.0,1191,23.45,32.76,68.3
+panel,male_15_64_share_pct,파생: 전체 인구 중 15–64세 남성 비율,%,World Bank,숫자,0.0,1191,23.45,32.76,68.3
 panel,military_spending_pct_gdp,GDP 대비 군사비,%,World Bank / SIPRI,숫자,21.6,528,0.0,1.44,11.42
 panel,secondary_school_enrollment_pct,"중등교육 총등록률 (gross, 100% 초과 가능)",%,World Bank,숫자,22.8,2036,6.67,94.35499999999999,159.11
 long_run,country,국가명,-,-,문자,0.0,12,,,
 long_run,iso3,ISO 3166-1 alpha-3 국가 코드 (일부 비표준 코드 포함),-,-,문자,4.1,9,,,
 long_run,year,연도,년,-,숫자,0.0,90,1250.0,1981.0,2023.0
-long_run,century,세기 (year를 100년 단위로 내림),년,-,숫자,0.0,9,1200.0,1900.0,2000.0
-long_run,homicide_rate,고의적 살인율,건/10만 명,UNODC,숫자,0.0,590,0.063,0.93,71.7
+long_run,century,파생: 세기 (year를 100년 단위로 내림),년,-,숫자,0.0,9,1200.0,1900.0,2000.0
+long_run,homicide_rate,"살인율 (1950년 전후 이전은 역사적 추정치, 기간 중앙 연도)",건/10만 명,Eisner (2014) + WHO (via OWID),숫자,0.0,590,0.063,0.93,71.7
