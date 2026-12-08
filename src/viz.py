@@ -74,6 +74,13 @@ def titles(ax, title: str, sub: str | None = None) -> None:
         ax.text(0, 1.02, sub, transform=ax.transAxes, color=INK_2, fontsize=9.5, va="bottom")
 
 
+def fig_titles(fig, title: str, sub: str | None = None) -> None:
+    """Figure-level title for multi-panel charts (same look as `titles`)."""
+    fig.text(0.01, 1.06 if sub else 1.01, title, fontsize=13, fontweight="bold", color=INK, ha="left", va="bottom")
+    if sub:
+        fig.text(0.01, 1.01, sub, fontsize=9.5, color=INK_2, ha="left", va="bottom")
+
+
 def source_note(fig, text: str) -> None:
     """Small source / note line at the bottom-left of the figure."""
     fig.text(0.01, -0.02, text, color=INK_2, fontsize=8, ha="left", va="top")
