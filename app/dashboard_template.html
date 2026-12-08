@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>총이 많으면 더 위험할까? · 세계 총기 폭력 데이터 탐색</title>
+<script src="__PLOTLY_SRC__" charset="utf-8"></script>
+<style>
+  :root { color-scheme: light; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --accent: #257de0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink);
+         font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.6; }
+  main { max-width: 1000px; margin: 0 auto; padding: 8px 20px 64px; }
+  header { padding: 40px 0 8px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 8px; }
+  .lead { color: var(--ink2); margin: 0 0 20px; }
+  ol.findings { margin: 0; padding-left: 22px; }
+  ol.findings li { margin-bottom: 8px; }
+  .toolbar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.96);
+             border-bottom: 1px solid var(--grid); padding: 10px 0; margin: 24px 0 0;
+             display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .toolbar label { font-weight: 600; font-size: 14px; }
+  select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--axis); border-radius: 6px; background: #fff; color: var(--ink); }
+  .chip { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--axis); border-radius: 999px;
+          background: #fff; color: var(--ink); cursor: pointer; }
+  .chip:hover, .chip:focus-visible { border-color: var(--ink2); }
+  .card { border: 1px solid var(--grid); border-radius: 8px; padding: 12px 16px; margin: 16px 0 0; font-size: 14px; }
+  .card .empty { color: var(--ink2); }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 20px; margin: 0; }
+  .card dt { color: var(--ink2); font-size: 12px; }
+  .card dd { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+  section { margin-top: 48px; }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 4px; }
+  .sub { color: var(--ink2); font-size: 14px; margin: 0 0 8px; }
+  .controls { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin: 8px 0; font-size: 14px; }
+  .rho { font-size: 14px; color: var(--ink); }
+  .chart { width: 100%; height: 520px; }
+  .note { color: var(--ink2); font-size: 13px; margin: 6px 0 0; }
+  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--grid); color: var(--ink2); font-size: 13px; }
+  a { color: #1757ac; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>총이 많으면 더 위험할까?</h1>
+  <p class="lead">국가 간 총기 살인율 차이는 총기 보유량으로 설명되는가, 불평등·소득 같은 사회경제 요인으로 설명되는가. 96개국의 2013–2022년 자료로 확인했습니다.</p>
+  <ol class="findings">
+    <li><b>단순 비교로는 무관해 보이지만, 소득과 지역이 같은 나라끼리 비교하면 총기 보유율이 2배인 나라의 총기 살인율은 약 __SLOPE_X2__배입니다.</b> 부유한 나라는 총은 많고 살인은 적어서 이 관계를 가립니다.</li>
+    <li><b>그 차이의 약 4분의 3은 살인이 더 많아서가 아니라 살인에 총이 더 쓰여서입니다.</b></li>
+    <li><b>세계 최고 수준의 총기 살인율(중남미·카리브)은 총기 보유량으로도, 지역과 분리된 불평등으로도 설명되지 않습니다.</b> 서유럽은 그만한 차이를 줄이는 데 수백 년이 걸렸습니다.</li>
+  </ol>
+</header>
+
+<div class="toolbar" role="region" aria-label="국가 선택">
+  <label for="country">국가 찾기</label>
+  <select id="country"><option value="">— 국가를 고르세요 (차트의 점을 눌러도 됩니다) —</option>
+__OPTIONS__
+  </select>
+  <button class="chip" data-iso="USA">미국</button>
+  <button class="chip" data-iso="KOR">한국</button>
+  <button class="chip" data-iso="JPN">일본</button>
+  <button class="chip" data-iso="SLV">엘살바도르</button>
+  <button class="chip" data-iso="CHE">스위스</button>
+  <button class="chip" data-iso="">지우기</button>
+</div>
+<div class="card" id="card" aria-live="polite"><span class="empty">국가를 고르면 그 나라의 지표가 여기에 표시되고, 아래 두 차트에서 강조됩니다.</span></div>
+
+<section>
+  <h2>1. 단순 비교: 총기 보유율은 총기 살인율과 거의 무관해 보인다</h2>
+  <p class="sub">점 하나가 한 나라입니다. 축의 변수를 바꿔 가며 관계를 비교해 보세요. ρ는 스피어만 순위상관입니다.</p>
+  <div class="controls">
+    <label>가로축 <select id="xvar"><option value="guns">총기 보유율</option><option value="gini">지니계수</option><option value="gdp">1인당 GDP</option></select></label>
+    <label>세로축 <select id="yvar"><option value="fh">총기 살인율</option><option value="h">전체 살인율</option><option value="share">총기 살인 비중</option></select></label>
+    <span class="rho" id="rho"></span>
+  </div>
+  <div class="chart" id="fig1"></div>
+  <p class="note">총기 살인율·전체 살인율이 0인 나라는 로그 축에 그릴 수 있도록 0.01에 표시했습니다. 총기 보유율은 2017년 추정치, 나머지는 2013–2022년 평균입니다.</p>
+</section>
+
+<section>
+  <h2>2. 소득과 지역이 같다면, 총이 많은 나라일수록 총기 살인율이 높다</h2>
+  <p class="sub">두 변수에서 1인당 GDP와 World Bank 7개 지역으로 설명되는 부분을 뺀 뒤 비교한 부분회귀 그림입니다. 기울기 __SLOPE__ = 보유율이 2배일 때 총기 살인율 약 __SLOPE_X2__배.</p>
+  <div class="chart" id="fig2"></div>
+  <p class="note">축은 "같은 소득·지역의 나라에게 예상되는 값의 몇 배인가"입니다. 1배보다 오른쪽이면 예상보다 총이 많은 나라, 위쪽이면 예상보다 총기 살인율이 높은 나라입니다.</p>
+</section>
+
+<section>
+  <h2>3. 방향은 모든 모형에서 같지만, 크기는 모형 설정에 따라 달라진다</h2>
+  <p class="sub">표본, 통제 변수, 0 처리 방식, 추정 방법을 바꾼 19개 모형의 총기 보유율 계수입니다. 속이 빈 점은 95% 구간이 0을 포함합니다.</p>
+  <div class="chart" id="fig3" style="height:640px"></div>
+</section>
+
+<section>
+  <h2>4. 서유럽의 살인율은 700년 동안 약 40분의 1로 줄었다</h2>
+  <p class="sub">점선은 오늘(2013–2022)의 살인율입니다. 오늘 중남미·카리브의 중앙값은 서유럽의 1500년대 수준입니다.</p>
+  <div class="chart" id="fig4" style="height:560px"></div>
+  <p class="note">1950년 이전 값은 법원·검시 기록에 기반한 역사적 추정치(기간 중앙 연도에 표시)이고, 이후는 WHO 연간 통계입니다. 두 출처는 정의와 집계 방식이 다릅니다.</p>
+</section>
+
+<footer>
+  <p><b>한계.</b> 국가 단위 횡단면 비교라 인과 효과가 아닙니다. 총기 보유량은 2017년 한 시점의 추정치(다수가 전문가 추정)이고, 표본은 아메리카·유럽의 중·고소득국 중심입니다. 자세한 분석과 견고성 점검은 <a href="__REPO_URL__">GitHub 저장소</a>의 노트북에 있습니다.</p>
+  <p><b>자료.</b> UNODC, Small Arms Survey, World Bank, Eisner (2014), WHO (Our World in Data 경유). 데이터셋: Dhananjay Kothawale, <a href="https://www.kaggle.com/datasets/dhananjayk2609/global-gun-violence-and-civilian-firearms">Global Gun Violence &amp; Civilian Firearms</a> (Kaggle, CC BY-SA 4.0).</p>
+</footer>
+</main>
+
+<script>
+const D = __DATA__;
+const F = __FIGS__;
+const C = D.countries;
+const CONFIG = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d"] };
+const FMT = {
+  guns: v => v.toFixed(1) + "정", fh: v => v.toFixed(2), h: v => v.toFixed(2),
+  share: v => v.toFixed(0) + "%", gini: v => v.toFixed(1), gdp: v => "$" + Math.round(v).toLocaleString("en-US"),
+};
+const LOGVARS = { guns: "log", gdp: "log", gini: "linear", fh: "log", h: "log", share: "linear" };
+const fmt = (k, v) => (v === null || v === undefined) ? "—" : FMT[k](v);
+let xv = "guns", yv = "fh", selected = "";
+
+function val(iso, k) {
+  let v = C[iso][k];
+  if (v === null) return null;
+  if ((k === "fh" || k === "h") && v < D.shift) v = D.shift;
+  return v;
+}
+
+function hover(iso) {
+  const c = C[iso];
+  return `<b>${c.name}</b> · ${c.region}<br>총기 보유율 ${fmt("guns", c.guns)}/100명 · 지니 ${fmt("gini", c.gini)}` +
+         `<br>총기 살인율 ${fmt("fh", c.fh)} · 전체 살인율 ${fmt("h", c.h)} · 총기 비중 ${fmt("share", c.share)}`;
+}
+
+function drawFig1() {
+  const xs = [], ys = [], hs = [];
+  for (let i = 0; i < 3; i++) {
+    const isos = F.fig1.data[i].customdata;
+    xs.push(isos.map(iso => val(iso, xv)));
+    ys.push(isos.map(iso => val(iso, yv)));
+    hs.push(isos.map(hover));
+  }
+  Plotly.restyle("fig1", { x: xs, y: ys, hovertext: hs }, [0, 1, 2]);
+  Plotly.relayout("fig1", {
+    "xaxis.type": LOGVARS[xv], "xaxis.title.text": D.xv[xv], "xaxis.autorange": true,
+    "xaxis.tickmode": LOGVARS[xv] === "log" ? "linear" : "auto", "xaxis.tick0": 0,
+    "xaxis.dtick": LOGVARS[xv] === "log" ? 1 : null,
+    "yaxis.type": LOGVARS[yv], "yaxis.title.text": D.yv[yv], "yaxis.autorange": true,
+    "yaxis.tickmode": LOGVARS[yv] === "log" ? "linear" : "auto", "yaxis.tick0": 0,
+    "yaxis.dtick": LOGVARS[yv] === "log" ? 1 : null,
+  });
+  const r = D.rho[`${xv}|${yv}`];
+  document.getElementById("rho").textContent = `스피어만 ρ = ${r.rho.toFixed(2)} (${r.n}개국)`;
+  highlight(selected);
+}
+
+function highlight(iso) {
+  selected = iso;
+  const ok = iso && C[iso];
+  const p1 = ok && val(iso, xv) !== null && val(iso, yv) !== null;
+  Plotly.restyle("fig1", { x: [p1 ? [val(iso, xv)] : []], y: [p1 ? [val(iso, yv)] : []], text: [ok ? [C[iso].name] : []] }, [3]);
+  Plotly.restyle("fig2", { x: [ok ? [C[iso].px] : []], y: [ok ? [C[iso].py] : []], text: [ok ? [C[iso].name] : []] }, [4]);
+  document.getElementById("country").value = ok ? iso : "";
+  history.replaceState(null, "", ok ? "#" + iso : location.pathname + location.search);
+  const card = document.getElementById("card");
+  if (!ok) {
+    card.innerHTML = '<span class="empty">국가를 고르면 그 나라의 지표가 여기에 표시되고, 아래 두 차트에서 강조됩니다.</span>';
+    return;
+  }
+  const c = C[iso];
+  const rows = [
+    ["지역 · 소득", `${c.region} · ${c.income}`],
+    ["총기 보유율 (100명당, 2017)", fmt("guns", c.guns)],
+    ["총기 살인율 (10만 명당)", fmt("fh", c.fh)],
+    ["전체 살인율 (10만 명당)", fmt("h", c.h)],
+    ["살인 중 총기 비중", fmt("share", c.share)],
+    ["지니계수", fmt("gini", c.gini)],
+    ["1인당 GDP", fmt("gdp", c.gdp)],
+    ["같은 소득·지역 대비 총기 보유율", `예상의 ${c.px.toFixed(2)}배`],
+    ["같은 소득·지역 대비 총기 살인율", `예상의 ${c.py.toFixed(2)}배`],
+  ];
+  card.innerHTML = `<h3>${c.name}</h3><dl>` + rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("") + "</dl>";
+}
+
+Promise.all(["fig1", "fig2", "fig3", "fig4"].map(id => Plotly.newPlot(id, F[id].data, F[id].layout, CONFIG)))
+  .then(() => {
+    selected = location.hash.slice(1).toUpperCase();
+    drawFig1();
+    for (const id of ["fig1", "fig2"]) {
+      document.getElementById(id).on("plotly_click", ev => {
+        const iso = ev.points[0].customdata;
+        if (iso && C[iso]) highlight(iso);
+      });
+    }
+  });
+
+document.getElementById("xvar").addEventListener("change", e => { xv = e.target.value; drawFig1(); });
+document.getElementById("yvar").addEventListener("change", e => { yv = e.target.value; drawFig1(); });
+document.getElementById("country").addEventListener("change", e => highlight(e.target.value));
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => highlight(b.dataset.iso)));
+</script>
+</body>
+</html>
